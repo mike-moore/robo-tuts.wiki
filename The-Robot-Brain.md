@@ -1,4 +1,4 @@
-![logo](https://raw.githubusercontent.com/wiki/mike-moore/robo-tuts/images/RoboTutsLogo.png)
+![logo](https://raw.githubusercontent.com/wiki/mike-moore/robo-tuts/images/MicroControllersLogo.png)
 
 ## Microcontrollers
 
