@@ -10,10 +10,10 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ut tempor te
 - Introduction
     - Robotic systems overview
     - Challenges of robotics
-- The Robot Brain
-    - Microcontrollers
+- [The Robot Brain](The-Robot-Brain)
+    - [Microcontrollers](The-Robot-Brain#microcontrollers)
     - [Programming](The-Robot-Brain#programming)
-    - The Arduino platform
+    - [The Arduino platform](The-Robot-Brain#the-arduino-platform)
 - Sensors
     - Working with sensors (I2C, SPI)
     - LIS3MDL Magnetometer
