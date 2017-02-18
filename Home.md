@@ -15,20 +15,16 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ut tempor te
     - The Arduino platform
 - Sensors
     - Working with sensors (I2C, SPI)
-    - Case Study: LIS3MDL Magnetometer
-    - Case Study: Distance sensor
-    - Case Study: Encoders
+    - LIS3MDL Magnetometer
+    - Distance sensor
+    - Encoders
     - Digital filters
 - Control
-    - Feedback control. PID
-    - Case Study: DC Motor Controller
-    - Side step: Software design
-        + I/O, Diagramming, T.D.D
-        + State machines
-    - Position Control (translational control)
-    - Velocity control
-    - Case Study: Cascaded Controllers
-        + Rotational control
+    - Feedback
+    - Software design
+    - Position Control
+    - Velocity Control
+    - Cascaded Controllers
 - Communications
     - Talking to robots
     - Simple communication protocol
@@ -36,7 +32,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ut tempor te
     - Flexible architecture
 - Guidance
     - Way-point commanding
-    - Artificial Intelligence
+    - Artificial intelligence
 - Navigation
     - Building a map
 - Putting it all together
