@@ -18,18 +18,21 @@ Useful links
 
 
 ### Pin Out
-Here's an equivalent Arduino (Uno) setup that can also be used to test this sensor:
-![LIS3MDL_PinConnections](https://raw.githubusercontent.com/wiki/mike-moore/robo-tuts/images/LIS3MDL_PinConnections.JPG)
 
-Name	Wire Color	Pin Name
-SENSOR_SDA	YELLOW	DUINO-UNO-A4
-SENOR_SCL	YELLOW	DUINO-UNO-A5
-SENSOR_INT	YELLOW	UNCONNECTED
-SENSOR_SDO	YELLOW	DUINO-UNO-GND
-SENSOR_CS	ORANGE	Breadboard GND
-SENSOR_PPN	GREEN	Breadboard 3.3V
-SENSOR_OI_PPN	GREEN	Breadboard 3.3V
-SENSOR_GND	GREEN	Breadboard GND
+| Name          | Wire Color    | Pin Name        |
+| ------------- |:-------------:| ---------------:|
+| SENSOR_SDA    | YELLOW        | DUINO-UNO-A4    |
+| SENOR_SCL     | YELLOW        | DUINO-UNO-A5    |
+| SENSOR_INT    | YELLOW        | UNCONNECTED     |
+| SENSOR_SDO    | YELLOW        | DUINO-UNO-GND   |
+| SENSOR_CS     | ORANGE        | Breadboard GND  |
+| SENSOR_PPN    | GREEN         | Breadboard 3.3V |
+| SENSOR_OI_PPN | GREEN         | Breadboard 3.3V |
+| SENSOR_GND    | GREEN         | Breadboard GND  |
+
+Here's an equivalent Arduino (Uno) setup that can also be used to test this sensor.
+
+![LIS3MDL_PinConnections](https://raw.githubusercontent.com/wiki/mike-moore/robo-tuts/images/LIS3MDL_PinConnections.JPG)
 
 ### LIS3MDL Proper I2C Init Signals
 The following LIS3MDL register definitions are crucial for properly initializing the magnetometer for our purposes:
