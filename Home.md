@@ -12,7 +12,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ut tempor te
     - Challenges of robotics
 - The Robot Brain
     - Microcontrollers
-    - [Programming](#The-Robot-Brain#programming)
+    - [Programming](The-Robot-Brain#programming)
     - The Arduino platform
 - Sensors
     - Working with sensors (I2C, SPI)
