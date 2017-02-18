@@ -1,4 +1,4 @@
-![logo](https://raw.githubusercontent.com/wiki/mike-moore/robo-tuts/images/CommunicationsLogo.png)
+![logo](https://raw.githubusercontent.com/wiki/mike-moore/robo-tuts/images/CommLogo.png)
 
 
 ## Talking to robots
