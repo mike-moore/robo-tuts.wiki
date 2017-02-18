@@ -7,15 +7,15 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ut tempor te
 ### Table of contents
 
 
-- Introduction
-    - Robotic systems overview
-    - Challenges of robotics
+- [Introduction](Introduction)
+    - [Robotic systems overview](overview-of-robotic-systems)
+    - [Challenges of robotics](challenges-of-robotics)
 - [The Robot Brain](The-Robot-Brain)
     - [Microcontrollers](The-Robot-Brain#microcontrollers)
     - [Programming](The-Robot-Brain#programming)
     - [The Arduino platform](The-Robot-Brain#the-arduino-platform)
 - Sensors
-    - Working with sensors (I2C, SPI)
+    - Working with sensors
     - LIS3MDL Magnetometer
     - Distance sensor
     - Encoders
