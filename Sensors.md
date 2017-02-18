@@ -14,7 +14,7 @@ Useful links
   - Link 2
   - Link 3
 
-## LIS3MDL Magnetometer
+## Magnetometer
 
 
 ### Pin Out
