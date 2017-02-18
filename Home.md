@@ -1,4 +1,4 @@
-![logo](images/MotorControlLogo.png)
+![logo](https://raw.githubusercontent.com/wiki/mike-moore/robo-tuts/images/RoboTutsLogo.png)
 
 ### Learn to build your own robots!
 
