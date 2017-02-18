@@ -19,7 +19,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ut tempor te
     - [LIS3MDL Magnetometer](Sensors#lis3mdl-magnetometer)
     - [Distance sensor](Sensors#distance-sensor)
     - [Encoders](Sensors#encoders)
-    - [Digital filters](Sensors#digital filters)
+    - [Digital filters](Sensors#digital-filters)
 - [Control](Control)
     - [Feedback](Control#feedback)
     - [Software design](Control#software-design)
