@@ -20,7 +20,7 @@ Useful links
 ### Pin Out
 
 | Name          | Wire Color    | Pin Name        |
-| ------------- |:-------------:| ---------------:|
+| ------------- |---------------| ----------------|
 | SENSOR_SDA    | YELLOW        | DUINO-UNO-A4    |
 | SENOR_SCL     | YELLOW        | DUINO-UNO-A5    |
 | SENSOR_INT    | YELLOW        | UNCONNECTED     |
@@ -84,7 +84,7 @@ Here's a detailed view of the first byte sent from master to slave during the in
 ### LIS3MDL Proper I2C Mag Data Transfer Signals
 Once the LIS3MDL sensor is properly initialized, we can read the magnetometer data from it. Here's some example Arduino code that will read the raw bytes:
 
-``` C++
+```C++
 Wire.beginTransmission(28); // transmit to device #28 
 Wire.write(byte(0x28));
 Wire.endTransmission(); 
@@ -100,7 +100,7 @@ delay(10);
 
 This next code converts to int16's and writes the data out (the 0xAA and 0x55 are bytes used for extremely simple error checking on the GUI side):
 
-``` C++
+```C++
 mag_x.integer = (x_low | (x_high << 8));
 mag_y.integer = (y_low | (y_high << 8));
 mag_z.integer = (z_low | (z_high << 8));
@@ -113,7 +113,7 @@ Serial.write(mag_z.binary,2);
 
 Please note that the above code requires these variable and union definitions:
 
-``` C++
+```C++
 byte x_low;
 byte x_high;
 byte y_low;
