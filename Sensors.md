@@ -85,6 +85,7 @@ Here's a detailed view of the first byte sent from master to slave during the in
 Once the LIS3MDL sensor is properly initialized, we can read the magnetometer data from it. Here's some example Arduino code that will read the raw bytes:
 
 ```C++
+
 Wire.beginTransmission(28); // transmit to device #28 
 Wire.write(byte(0x28));
 Wire.endTransmission(); 
@@ -96,11 +97,13 @@ y_high = Wire.read();
 z_low = Wire.read();
 z_high = Wire.read();
 delay(10);  
+
 ```
 
 This next code converts to int16's and writes the data out (the 0xAA and 0x55 are bytes used for extremely simple error checking on the GUI side):
 
 ```C++
+
 mag_x.integer = (x_low | (x_high << 8));
 mag_y.integer = (y_low | (y_high << 8));
 mag_z.integer = (z_low | (z_high << 8));
@@ -109,11 +112,13 @@ Serial.write(0x55);
 Serial.write(mag_x.binary,2);
 Serial.write(mag_y.binary,2);
 Serial.write(mag_z.binary,2);
+
 ```
 
 Please note that the above code requires these variable and union definitions:
 
 ```C++
+
 byte x_low;
 byte x_high;
 byte y_low;
@@ -129,6 +134,7 @@ byte binary[2];
 mag_value mag_x;
 mag_value mag_y;
 mag_value mag_z;
+
 ```
 
 Here's a look at the signals that should be sent back by the LIS3MDL once we perform the read as described above:
