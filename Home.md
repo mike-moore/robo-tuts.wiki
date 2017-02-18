@@ -16,7 +16,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ut tempor te
     - [The Arduino platform](The-Robot-Brain#the-arduino-platform)
 - [Sensors](Sensors)
     - [Working with sensors](Sensors#working-with-sensors)
-    - [LIS3MDL Magnetometer](Sensors#lis3mdl-magnetometer)
+    - [Magnetometer](Sensors#magnetometer)
     - [Distance sensor](Sensors#distance-sensor)
     - [Encoders](Sensors#encoders)
     - [Digital filters](Sensors#digital-filters)
