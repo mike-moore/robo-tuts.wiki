@@ -9,7 +9,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ut tempor te
 
 - [Introduction](Introduction)
     - [Robotic systems overview](Introduction#overview-of-robotic-systems)
-    - [Challenges of robotics](Introduction#challenges-of-robotics)
+    - [Challenges of robotics](Introduction#challenges-in-robotics)
 - [The Robot Brain](The-Robot-Brain)
     - [Microcontrollers](The-Robot-Brain#microcontrollers)
     - [Programming](The-Robot-Brain#programming)
