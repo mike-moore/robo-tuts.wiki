@@ -9,10 +9,14 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ut tempor te
 
 Proin rhoncus quam in turpis auctor, at volutpat ante auctor. Ut id purus ac tortor feugiat lacinia. Etiam ac fringilla leo. Curabitur sit amet turpis mi. Sed rhoncus semper malesuada. Ut ultrices nulla ac dui pellentesque finibus. Vestibulum eget justo quam. Quisque mauris justo, congue vel consequat id, congue sit amet lorem. Ut euismod tortor ut porttitor efficitur. Ut ut nulla tortor.
 
-Useful links
-  - Link 1
-  - Link 2
-  - Link 3
+### Getting started with Protobufs
+
+Using version 2.5.0 . Look at examples folder in wheel bot emulator project repo. I modified the google example code+makeile to only use Python. Going to keep it in repository as simplest possible example to test your protobuff setup. We will be creating our own protobuf structure for wheelbot comm between Comm system and emulator.
+
+Useful Links
+  - https://github.com/google/protobuf/releases/tag/v2.5.0
+  - https://tungweilin.wordpress.com/2015/01/04/python-serial-port-communication/
+  - http://pyserial.readthedocs.io/en/latest/pyserial_api.html#serial.Serial.read
 
 ## Building a robot emulator
 
