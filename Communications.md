@@ -22,8 +22,46 @@ Useful Links
 
 Proin rhoncus quam in turpis auctor, at volutpat ante auctor. Ut id purus ac tortor feugiat lacinia. Etiam ac fringilla leo. Curabitur sit amet turpis mi. Sed rhoncus semper malesuada. Ut ultrices nulla ac dui pellentesque finibus. Vestibulum eget justo quam. Quisque mauris justo, congue vel consequat id, congue sit amet lorem. Ut euismod tortor ut porttitor efficitur. Ut ut nulla tortor.
 
+### Virtual serial ports for testing
 Useful Links
   - http://stackoverflow.com/questions/2291772/virtual-serial-device-in-python
+
+
+### Running the emulator
+If this is your first time running the emulator, be on the look-out for the following error message:
+``` shell
+[WheelBotEmulator/502]: python Emulator.py 
+Traceback (most recent call last):
+  File "Emulator.py", line 26, in <module>
+    main()
+  File "Emulator.py", line 22, in main
+    emulator = Emulator()
+  File "Emulator.py", line 6, in __init__
+    self.serialEmulator = SerialEmulator()
+  File "/users/mmmoore2/wheel_bot/WheelBotEmulator/SerialEmulator.py", line 9, in __init__
+    self.proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+  File "/usr/lib/python2.7/subprocess.py", line 711, in __init__
+    errread, errwrite)
+  File "/usr/lib/python2.7/subprocess.py", line 1343, in _execute_child
+    raise child_exception
+OSError: [Errno 2] No such file or directory
+```
+
+This can be resolved by installing the socat tool. This tool is used to emulate the WheelBot hardware's serial port communications interface.
+
+``` shell
+[WheelBotEmulator/503]: sudo apt-get install socat
+```
+
+Once socat is installed, you can run the WheelBot emulator like so:
+
+``` shell
+[WheelBotEmulator/507]: python Emulator.py
+WheelBot emulator running on port : ./ttydevice
+WheelBot emulator clients should connect through port : ./ttyclient
+```
+
+That will start up the WheelBot emulator, which spawns a process that listens on a virtual serial port named ttydevice. Clients to the emulator will read/write serial data to ttyclient. 
 
 
 ## Flexible architecture
