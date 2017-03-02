@@ -63,6 +63,17 @@ WheelBot emulator clients should connect through port : ./ttyclient
 
 That will start up the WheelBot emulator, which spawns a process that listens on a virtual serial port named ttydevice. Clients to the emulator will read/write serial data to ttyclient. 
 
+### Example emulator client: Command And Tracking System
+
+The WheelBot has a CTS...blah... blah. blah details.
+
+#### Running the CTS
+First you must have the WheelBot emulator running. Open a separate terminal, and follow the instructions above to kick off the emulator. Then, with a separate terminal, run the following command within the WheelBotEmulator repository directory:
+
+``` shell
+python CommandAndTracking.py -p ./ttyclient
+```
+
 
 ## Flexible architecture
 
