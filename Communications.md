@@ -79,18 +79,14 @@ python CommandAndTracking.py -p ./ttyclient
 
 Proin rhoncus quam in turpis auctor, at volutpat ante auctor. Ut id purus ac tortor feugiat lacinia. Etiam ac fringilla leo. Curabitur sit amet turpis mi. Sed rhoncus semper malesuada. Ut ultrices nulla ac dui pellentesque finibus. Vestibulum eget justo quam. Quisque mauris justo, congue vel consequat id, congue sit amet lorem. Ut euismod tortor ut porttitor efficitur. Ut ut nulla tortor.
 
-```C++
-// the setup function runs once when you press reset or power the board
-void setup() {
-  // initialize digital pin LED_BUILTIN as an output.
-  pinMode(LED_BUILTIN, OUTPUT);
-}
 
-// the loop function runs over and over again forever
-void loop() {
-  digitalWrite(LED_BUILTIN, HIGH);   // turn the LED on (HIGH is the voltage level)
-  delay(1000);                       // wait for a second
-  digitalWrite(LED_BUILTIN, LOW);    // turn the LED off by making the voltage LOW
-  delay(1000);                       // wait for a second
-}
+### Getting started with the Arudino Protobuff Serial library
+I have created a C++ Arduino library that solves most of the headache required to read and write Protobuff packets to a serial port on an Arduino. This library can be used to implement a flexible communication system for our robot. We will use is for wireless communication via Xbees.
+
+#### Installing on Linux
+To install the Protobuff Serial library, just use git to clone the library and place it in your Arduino libraries folder. Here's an example set of commands that work if you installed the Arduino IDE to /opt/.
+
+``` shell
+cd /opt/arduino-1.8.1/libraries
+git clone https://github.com/mike-moore/ProtobuffSerial.git
 ```
