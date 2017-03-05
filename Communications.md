@@ -81,7 +81,7 @@ Proin rhoncus quam in turpis auctor, at volutpat ante auctor. Ut id purus ac tor
 
 
 ### Getting started with the Arudino Protobuff Serial library
-I have created a C++ Arduino library that solves most of the headache required to read and write Protobuff packets to a serial port on an Arduino. This library can be used to implement a flexible communication system for our robot. We will use is for wireless communication via Xbees.
+I have created a C++ Arduino library that solves most of the headache required to read and write Protobuff packets to a serial port on an Arduino. This library can be used to implement a flexible communication system for our robot. We will use it for wireless communication via Xbees.
 
 #### Installing on Linux
 To install the Protobuff Serial library, just use git to clone the library and place it in your Arduino libraries folder. Here's an example set of commands that work if you installed the Arduino IDE to /opt/.
