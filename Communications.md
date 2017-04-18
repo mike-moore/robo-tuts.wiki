@@ -100,6 +100,22 @@ protoc --python_out=../Python/ comm_packet.proto
 ```
 #### What just happened?
 
+The make command used above called both the protoc compiler and the nano-pb wrapper of the protoc compiler. The compilers auto-generate interface code that can be used to encode and decode our custom communication protocol. We will get into this in more detail in the coming sections of this tutorial. It is enough, at this time, to know that if you make changes to our robot's communications interface (if you modify the .proto file), you must run the make command in order to regenerate that encoding/decoding auto-code. Type git status to see what changed when you ran the make command:
+
+``` shell
+[PacketDefinitions/417]: git status
+On branch master
+Your branch is up-to-date with 'origin/master'.
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git checkout -- <file>..." to discard changes in working directory)
+
+	modified:   ../Arduino/ProtoWi/comm_packet.pb.c
+	modified:   ../Arduino/ProtoWi/comm_packet.pb.h
+	modified:   ../Python/comm_packet_pb2.py
+```
+
+The files listed above contain Python and C code that provide the encode/decode API for our communication protocol. The C code is compiled on the Arduino side, and the Python code runs on the PC side of the channel.
 
 ### Defining the communication packet
 
