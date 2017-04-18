@@ -3,11 +3,46 @@
 
 ## Talking to robots
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ut tempor tellus. Mauris imperdiet pretium varius. Etiam eu magna eleifend, ornare orci et, ornare arcu. Nam viverra nisi a mi tincidunt, at aliquet nisi pharetra. Proin rhoncus quam in turpis auctor, at volutpat ante auctor. Ut id purus ac tortor feugiat lacinia. Etiam ac fringilla leo. Curabitur sit amet turpis mi. Sed rhoncus semper malesuada. Ut ultrices nulla ac dui pellentesque finibus. Vestibulum eget justo quam. Quisque mauris justo, congue vel consequat id, congue sit amet lorem. Ut euismod tortor ut porttitor efficitur. Ut ut nulla tortor.
+Introduction to communication systems. Highlight the importance of communication systems. Allows us to get data from the robot remotely. Command it remotely. Etc
+
+Examples of communication systems. Wired, wireless, serial, etc.
+
+Importance of flexibility in communication system design. The data that will be sent and received will often change and grow as the design of your robot advances. Example. With that in mind, it's important to design a communications system that can accommodate these types of changes. This tutorial will show one approach of implementing a flexible communications system architecture using an Arduino, Xbees, and Google's protocol buffers.
 
 ## Simple communication protocol
 
-Proin rhoncus quam in turpis auctor, at volutpat ante auctor. Ut id purus ac tortor feugiat lacinia. Etiam ac fringilla leo. Curabitur sit amet turpis mi. Sed rhoncus semper malesuada. Ut ultrices nulla ac dui pellentesque finibus. Vestibulum eget justo quam. Quisque mauris justo, congue vel consequat id, congue sit amet lorem. Ut euismod tortor ut porttitor efficitur. Ut ut nulla tortor.
+Our goal for this tutorial is to be able to send and receive data to/from our robot over a wireless channel. This will enable us to later separate our control logic into low and high rate processes. We will do the more CPU intensive control logic on a PC. The lower level motor control and signal processing will be performed on the Arduino. The two control processes will use the wireless channel to share state information and commands. Our goal is to end up with a communication system that is very flexible and will easily allow for the addition of new data to the command and telemetry packets. As stated earlier, we will use a pair of Xbee radios, and Arduino, and Google's protocol buffer library to build our system.
+
+Here's a simplified block diagram to illustrate where we are going.
+
+![commarch](https://raw.githubusercontent.com/wiki/mike-moore/robo-tuts/images/ProtoWiCommArch.png)
+
+Here's a picture of the actual hardware connections.
+
+TBD
+
+### Defining the communication packet
+
+One of the first tasks in designing a communication system is deciding on the type of information that needs to be exchanged over the communication channel. It is also important to think about how rapidly this data needs to be exchanged between our two control processes. We may not know the exact answers to these questions yet, but we will make an educated guess for now, and be sure to implement a flexible architecture to accommodate the changes that we know will come as we progress with the implementation of our robot.
+
+Here's a screenshot of a robot interface definition file that we can use to get started. You will notice that this file is given a .proto file extension. It also contains some strange syntax. This is your first introduction to a protocol buffer .proto file. This file is used by Goggle's protocol buffer library in order to generate encoding/decoding Python and C glue code that will enable a flexible interface definition between our two control processes.
+
+![commpacket](https://raw.githubusercontent.com/wiki/mike-moore/robo-tuts/images/CommPacketDefinition.png)
+
+This file defines two message structures -- a CommandPacket and a TelemetryPacket. The CommandPacket encapsulates the information that is sent from the PC to the Arduino. The TelemetryPacket contains the information that is sent from the Arduino to the PC. Refer to the architecture diagram above. Another important thing to note is the distinction between required and optional fields. Required fields will be sent in every single communication transaction over the channel. Optional fields are sent optionally -- that is to say that they may or may not be present in any given individual transaction over the channel. The next two sections will take a closer look at each packet.
+
+
+### The robot command packet
+We want our robot to accept and navigate to a series of way-points. To achieve this goal, one of the first things we should add to our command packet is a way-point command. A way-point command is a message structure itself. A way-point command will contain a Name, Heading, and Distance. Every way-point must have these three fields, hence the use of the required identifier. If a user of our communication system attempts to send a way-point command where a Name, Heading, or Distance is not specified, our communication system will throw an exception.
+
+In addition to a way-point command, we also want This field is an optional field within the command packet definition because we will not always command a way point. In fact, all fields within our command packet will be optional (repeated fields are always optional within Protobuf).
+
+
+### The robot telemetry packet
+
+
+### The protocol buffer options file
+
 
 ### Getting started with Protobufs
 
