@@ -11,7 +11,7 @@ Importance of flexibility in communication system design. The data that will be 
 
 ## Simple communication protocol
 
-Our goal for this tutorial is to be able to send and receive data to/from our robot over a wireless channel. This will enable us to later separate our control logic into low and high rate processes. We will do the more CPU intensive control logic on a PC. The lower level motor control and signal processing will be performed on the Arduino. The two control processes will use the wireless channel to share state information and commands. Our goal is to end up with a communication system that is very flexible and will easily allow for the addition of new data to the command and telemetry packets. As stated earlier, we will use a pair of Xbee radios, and Arduino, and Google's protocol buffer library to build our system.
+Our goal for this tutorial is to be able to send and receive data to/from our robot over a wireless channel. This will enable us to later separate our control logic into low and high rate processes. We will do the more CPU intensive control logic on a PC. The lower level motor control and signal processing will be performed on the Arduino. The two control processes will use the wireless channel to share state information and commands. Our goal is to end up with a communication system that is very flexible and will easily allow for the addition of new data to the command and telemetry packets. As stated earlier, we will use a pair of Xbee radios, an Arduino, and Google's protocol buffer library to build our system.
 
 Here's a simplified block diagram to illustrate where we are going.
 
@@ -35,8 +35,7 @@ This file defines two message structures -- a CommandPacket and a TelemetryPacke
 ### The robot command packet
 We want our robot to accept and navigate to a series of way-points. To achieve this goal, one of the first things we should add to our command packet is a way-point command. A way-point command is a message structure itself. A way-point command will contain a Name, Heading, and Distance. Every way-point must have these three fields, hence the use of the required identifier. If a user of our communication system attempts to send a way-point command where a Name, Heading, or Distance is not specified, our communication system will throw an exception.
 
-In addition to a way-point command, we also want This field is an optional field within the command packet definition because we will not always command a way point. In fact, all fields within our command packet will be optional (repeated fields are always optional within Protobuf).
-
+In addition to a way-point command, we also want to be able to send some general purpose commands. Perhaps we want to be able to request the name of the way-point the robot is currently navigating. Maybe we'd like to send an emergency stop command. At this point we don't need to concern ourselves with exactly what kinds of commands we'd like to send. It's enough to be aware that we expect some growth in the exact commands that we will be able to send in our final implementation. For now, we can use a repeated field of IdValuePairs. The IdValuePairs message type is simply a general purpose Key/Value pair. The Key is required, the value is not. We will see later how this message structure can be used for a general purpose command and telemetry data type. Finally, notice that all fields within our command packet are actually optional (repeated fields are always optional within Protobuf). In our design, it is possible to send an empty command packet. The Arduino will always respond to any command packet by sending back a telemetry packet.
 
 ### The robot telemetry packet
 
