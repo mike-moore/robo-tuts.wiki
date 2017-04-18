@@ -27,7 +27,8 @@ Our communication system will utilize Google's protocol buffer library. This lib
 
 Useful Links
   - https://github.com/google/protobuf/releases/tag/v2.5.0
-  - 
+  - https://developers.google.com/protocol-buffers/docs/overview
+  - https://developers.google.com/protocol-buffers/docs/pythontutorial
 
 ### Installation of Protobuf
 The following instructions were tested on Ubuntu 16.04. Our communication system was built using version 2.5.0 of protocol buffers. 
@@ -80,6 +81,9 @@ All is working if the above import works without error. It is now safe to clean 
 ``` shell
 $ rm -rf ~/protobuf
 ```
+
+### A note on Nanopb
+The Arduino side of our communication system relies on nanopb. This is a lightweight C implementation of Google's protocol buffers. This is used because the full C++ implementation of protocol buffers is too memory intensive to run on an Arduino. Nanopb fits the bill nicely. The source code nanopb is checked into the Proto-Wi Github repository. This means that there are no further installation steps for nanopb. You can find out more information here https://github.com/nanopb/nanopb
 
 ### Defining the communication packet
 
