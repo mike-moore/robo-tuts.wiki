@@ -33,7 +33,7 @@ Useful Links
 The following instructions were tested on Ubuntu 16.04. Our communication system was built using version 2.5.0 of protocol buffers. 
 
 #### Installing Protobuf Compiler 
-Follow the following steps first in order to install the protobuf compiler
+Use the following steps first in order to install the protobuf compiler:
 
 ``` shell
 $ mkdir ~/protobuf
@@ -75,8 +75,11 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> 
 ```
 
-All is working if the above import works without error.
+All is working if the above import works without error. It is now safe to clean up the build directory:
 
+``` shell
+$ rm -rf ~/protobuf
+```
 
 ### Defining the communication packet
 
