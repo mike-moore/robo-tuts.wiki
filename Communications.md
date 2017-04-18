@@ -54,7 +54,7 @@ $ protoc --version
 ```
 The installation was successful if the above command returns libprotoc 2.5.0. The next step is to install the protobuf Python support modules.
 
-#### Installing Protobuf Python Modules
+#### Installing the Protobuf Python modules
 
 You should be in your protobuf-2.5.0 folder when running the following commands:
 
@@ -82,8 +82,24 @@ All is working if the above import works without error. It is now safe to clean 
 $ rm -rf ~/protobuf
 ```
 
-### A note on Nanopb
-The Arduino side of our communication system relies on nanopb. This is a lightweight C implementation of Google's protocol buffers. This is used because the full C++ implementation of protocol buffers is too memory intensive to run on an Arduino. Nanopb fits the bill nicely. The source code nanopb is checked into the Proto-Wi Github repository. This means that there are no further installation steps for nanopb. You can find out more information here https://github.com/nanopb/nanopb
+#### A note on Nanopb
+The Arduino side of our communication system relies on nanopb. This is a lightweight C implementation of Google's protocol buffers. This is used because the full C++ implementation of protocol buffers is too memory intensive to run on an Arduino. Nanopb fits the bill nicely. The source code for nanopb is checked into the Proto-Wi Github repository. This means that there are no further installation steps for nanopb. You can find out more information here https://github.com/nanopb/nanopb
+
+#### Using protobuf for our robot
+Run the following commands to check that protocol buffers can be used to generate interface code for our robot.
+
+``` shell
+$ git clone https://github.com/mike-moore/Proto-Wi
+$ cd Proto-Wi/PacketDefinitions/
+$ make
+
+>> protoc --plugin=protoc-gen-nanopb=/users/mmmoore2/protobuf/Proto-Wi/Arduino/ProtoWi/nanopb/generator/protoc-gen-nanopb --nanopb_out=../Arduino/ProtoWi comm_packet.proto
+python ParseCmdDefines.py
+protoc --python_out=../Python/ comm_packet.proto
+
+```
+#### What just happened?
+
 
 ### Defining the communication packet
 
