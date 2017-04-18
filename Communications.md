@@ -27,11 +27,56 @@ Our communication system will utilize Google's protocol buffer library. This lib
 
 Useful Links
   - https://github.com/google/protobuf/releases/tag/v2.5.0
-  - https://tungweilin.wordpress.com/2015/01/04/python-serial-port-communication/
-  - http://pyserial.readthedocs.io/en/latest/pyserial_api.html#serial.Serial.read
+  - 
 
 ### Installation of Protobuf
 The following instructions were tested on Ubuntu 16.04. Our communication system was built using version 2.5.0 of protocol buffers. 
+
+#### Installing Protobuf Compiler 
+Follow the following steps first in order to install the protobuf compiler
+
+``` shell
+$ mkdir ~/protobuf
+$ cd ~/protobuf
+$ wget https://github.com/google/protobuf/releases/download/v2.5.0/protobuf-2.5.0.tar.gz
+$ tar -xvf protobuf-2.5.0.tar.gz
+$ cd protobuf-2.5.0
+$ ./configure
+$ make
+$ sudo make install
+```
+The protobuf compiler should now be installed. You can use the following command to verify the installation:
+
+``` shell
+$ protoc --version
+>> libprotoc 2.5.0
+```
+The installation was successful if the above command returns libprotoc 2.5.0. The next step is to install the protobuf Python support modules.
+
+#### Installing Protobuf Python Modules
+
+You should be in your protobuf-2.5.0 folder when running the following commands:
+
+``` shell
+$ cd python/
+$ python setup.py build
+$ python setup.py test
+$ python setup.py install
+```
+
+You can test the installation of the Python support modules by running the following commands:
+
+``` shell
+$ python
+Python 2.7.12 (default, Nov 19 2016, 06:48:10) 
+[GCC 5.4.0 20160609] on linux2
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import google.protobuf
+>>> 
+```
+
+All is working if the above import works without error.
+
 
 ### Defining the communication packet
 
