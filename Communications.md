@@ -21,6 +21,18 @@ Here's a picture of the actual hardware connections.
 
 TBD
 
+### Getting started with Protobufs
+
+Our communication system will utilize Google's protocol buffer library. This library is extremely useful for building flexible communication protocols. This tutorial is not intended to be an in-depth lesson on Google's protocol buffer library. Instead, this tutorial will focus on one particular use-case for the library. This tutorial will only cover basic installation and usage of the protobuf compiler. It is highly recommended that you do some background reading on this library. Links are provided below.
+
+Useful Links
+  - https://github.com/google/protobuf/releases/tag/v2.5.0
+  - https://tungweilin.wordpress.com/2015/01/04/python-serial-port-communication/
+  - http://pyserial.readthedocs.io/en/latest/pyserial_api.html#serial.Serial.read
+
+### Installation of Protobuf
+The following instructions were tested on Ubuntu 16.04. Our communication system was built using version 2.5.0 of protocol buffers. 
+
 ### Defining the communication packet
 
 One of the first tasks in designing a communication system is deciding on the type of information that needs to be exchanged over the communication channel. It is also important to think about how rapidly this data needs to be exchanged between our two control processes. We may not know the exact answers to these questions yet, but we will make an educated guess for now, and be sure to implement a flexible architecture to accommodate the changes that we know will come as we progress with the implementation of our robot.
@@ -44,14 +56,7 @@ A quick glance at the telemetry packet definition in comm_packet.proto will imme
 ### The protocol buffer options file
 
 
-### Getting started with Protobufs
 
-Using version 2.5.0 . Look at examples folder in wheel bot emulator project repo. I modified the google example code+makeile to only use Python. Going to keep it in repository as simplest possible example to test your protobuff setup. We will be creating our own protobuf structure for wheelbot comm between Comm system and emulator.
-
-Useful Links
-  - https://github.com/google/protobuf/releases/tag/v2.5.0
-  - https://tungweilin.wordpress.com/2015/01/04/python-serial-port-communication/
-  - http://pyserial.readthedocs.io/en/latest/pyserial_api.html#serial.Serial.read
 
 ## Building a robot emulator
 
